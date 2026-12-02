@@ -27,7 +27,7 @@ use crate::registry::Registry;
 /// Panics outside the application.
 pub fn ziggy() -> Value {
     let registry = Registry::current();
-    let locale = laralocale::get_locale();
+    let locale = laralocale::locale();
     let prefix = format!("{locale}.");
     let mut routes = Map::new();
     let mut aliases = Vec::new();

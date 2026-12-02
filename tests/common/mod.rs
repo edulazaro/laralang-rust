@@ -4,7 +4,7 @@ use laralang::{
     LaralangConfig, LaralangServiceProvider, LocalizedResource, LocalizedRoute, ResourceHandlers, SetBrowserLocale,
     SetRouteLocale, SetSessionLocale, SetSmartLocale, locales,
 };
-use laralocale::{LaralocaleServiceProvider, LocaleConfig, get_locale};
+use laralocale::{LaralocaleServiceProvider, LocaleConfig, locale};
 use laravel::container::Registrar;
 use laravel::foundation::{ApplicationBuilder, ServiceProvider};
 use laravel::http::{IntoResponse, Request, Response};
@@ -23,7 +23,7 @@ impl ServiceProvider for Routes {
 }
 
 async fn seen(what: &str) -> String {
-    format!("{what}:{}", get_locale())
+    format!("{what}:{}", locale())
 }
 
 async fn home() -> String {
@@ -55,7 +55,7 @@ async fn webhook() -> String {
 }
 
 async fn service(request: Request) -> String {
-    format!("service/{}:{}", request.route("slug").unwrap_or_default(), get_locale())
+    format!("service/{}:{}", request.route("slug").unwrap_or_default(), locale())
 }
 
 async fn index() -> String {
@@ -74,7 +74,7 @@ async fn show(request: Request) -> String {
     format!(
         "photos.show/{}:{}",
         request.route("photo").unwrap_or_default(),
-        get_locale()
+        locale()
     )
 }
 
@@ -82,7 +82,7 @@ async fn edit(request: Request) -> String {
     format!(
         "photos.edit/{}:{}",
         request.route("photo").unwrap_or_default(),
-        get_locale()
+        locale()
     )
 }
 
@@ -322,7 +322,7 @@ pub fn configure_with(routes: fn(&mut Router)) -> ApplicationBuilder {
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_envs([("APP_URL", "http://localhost")])
         .with_providers(|providers| {
-            providers.add(LaralocaleServiceProvider::new());
+            providers.add(LaralocaleServiceProvider::new().with_detection());
             providers.add(LaralangServiceProvider::new());
             providers.add(Routes(routes));
         })

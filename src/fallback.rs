@@ -49,7 +49,7 @@ pub async fn localized_fallback(request: Request) -> laravel::Result<Response> {
 }
 
 fn preferred_locale(settings: &Settings) -> String {
-    let locale = laralocale::get_locale();
+    let locale = laralocale::locale();
 
     if settings.has_locale(&locale) {
         locale

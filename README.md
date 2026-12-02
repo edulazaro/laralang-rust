@@ -49,7 +49,7 @@ package. Where Laravel Rust has no equivalent, the section says so, and the
 cargo add laralang laralocale
 ```
 
-Register both service providers in `src/app.rs`, laralocale first, and list the languages you support:
+Register both service providers in `src/app.rs`, laralocale first, and list the languages you support. `with_detection()` makes laralocale read the stored choice and `Accept-Language` for the pages that have no language in their URL:
 
 ```rust
 use laralang::LaralangServiceProvider;
@@ -59,7 +59,7 @@ use laravel::prelude::*;
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_providers(|providers| {
-            providers.add(LaralocaleServiceProvider::new());
+            providers.add(LaralocaleServiceProvider::new().with_detection());
             providers.add(LaralangServiceProvider::new());
         })
         .with_config(|config, _| {
@@ -374,7 +374,7 @@ laralang::route("dashboard", ())?;      // the current language
 ```
 
 `route("dashboard")` is the route named `dashboard` of the current locale, which is laralocale's
-`get_locale()`. A name that starts with one of your locales is used as it is.
+`locale()`. A name that starts with one of your locales is used as it is.
 
 Parameters are pairs, a [`Params`](https://docs.rs/laralang) value or positional values. A parameter the URI
 does not name becomes the query string:
@@ -567,8 +567,10 @@ the router whether a path matches.
 
 Laralang comes with the locale middlewares of the PHP package, which you attach like any other, and which
 set the locale with `laralocale::with_locale`. Reading the language from the session, a cookie or the
-browser is laralocale's `DetectLocale`, which its provider already puts in the `web` group, so most
-applications need none of these for plain routes.
+browser is laralocale's `DetectLocale`, which `LaralocaleServiceProvider::new().with_detection()` puts in
+the `web` group, so most applications need none of these for plain routes. An application that only wants
+the browser's header can instead call `laralocale::set_locale(request.preferred_locale())` in a middleware
+of its own.
 
 All of them are idempotent: the first one to run resolves the locale, and the rest only pass the request on.
 Every localized route carries its own `SetRouteLocale`, so the language of the URL needs nothing from you.

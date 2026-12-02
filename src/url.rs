@@ -6,7 +6,7 @@ use crate::registry::{Entry, Registry};
 /// The URL of a localized route, as PHP's `route()` builds it.
 ///
 /// `route("es.dashboard")` is the Spanish route. `route("dashboard")` is the route of the current
-/// locale: laralocale's `get_locale()`.
+/// locale: laralocale's `locale()`.
 ///
 /// ```ignore
 /// laralang::route("posts.show", [("slug", "hola")])?;   // https://example.com/es/articulos/hola
@@ -61,7 +61,7 @@ pub(crate) fn find(registry: &Registry, name: &str) -> Option<std::sync::Arc<Ent
         .split_once('.')
         .is_some_and(|(prefix, _)| settings.has_locale(prefix));
 
-    if !already_localized && let Some(entry) = registry.get(&format!("{}.{name}", laralocale::get_locale())) {
+    if !already_localized && let Some(entry) = registry.get(&format!("{}.{name}", laralocale::locale())) {
         return Some(entry);
     }
 
@@ -116,7 +116,7 @@ pub fn route_is(patterns: &[&str]) -> bool {
         return false;
     };
     let settings = registry.settings();
-    let locale = laralocale::get_locale();
+    let locale = laralocale::locale();
 
     patterns.iter().any(|pattern| {
         let prefix = pattern.split('.').next().unwrap_or_default();

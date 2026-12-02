@@ -17,7 +17,7 @@ use crate::route::LocalizedRoute;
 /// ```ignore
 /// Application::configure()
 ///     .with_providers(|providers| {
-///         providers.add(LaralocaleServiceProvider::new());
+///         providers.add(LaralocaleServiceProvider::new().with_detection());
 ///         providers.add(LaralangServiceProvider::new());
 ///     })
 ///     .with_config(|config, _| {
