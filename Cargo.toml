@@ -1,0 +1,27 @@
+[package]
+name = "laralang"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+description = "Localized routes for Laravel Rust: one route per language, translated paths, resources and hreflang alternates."
+repository = "https://github.com/edulazaro/laralang-rust"
+readme = "README.md"
+keywords = ["laravel", "localization", "i18n", "routing", "hreflang"]
+categories = ["web-programming", "internationalization"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE.md"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false }
+laralocale = { path = "../laralocale-rust", version = "0.1", default-features = false }
+serde_json = "1"
+tokio = { version = "1", features = ["rt"] }
+
+[features]
+default = ["minijinja"]
+# Registers `route()`, `laralang_alternates()` and `route_is()` in the MiniJinja views.
+minijinja = ["laravel-rust/minijinja", "laralocale/minijinja"]
+
+[dev-dependencies]
+laravel-rust = { version = "0.1", default-features = false, features = ["minijinja"] }
+tokio = { version = "1", features = ["macros", "rt"] }

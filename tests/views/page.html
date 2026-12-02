@@ -1,0 +1,15 @@
+<html lang="{{ locale() }}">
+<head>
+{% for locale, url in laralang_alternates() | items %}<link rel="alternate" hreflang="{{ locale }}" href="{{ url }}">
+{% endfor %}</head>
+<body>
+dashboard={{ route('dashboard') }}
+spanish={{ route('es.dashboard') }}
+post={{ route('services.show', slug='hola') }}
+mapped={{ route('services.show', {'slug': 'mapa'}) }}
+positional={{ route('services.show', 'pos') }}
+query={{ route('services', page=2) }}
+relative={{ route('services', {}, false) }}
+is={{ route_is('page') }}/{{ route_is('services') }}
+</body>
+</html>
